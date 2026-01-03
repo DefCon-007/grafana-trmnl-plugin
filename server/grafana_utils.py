@@ -7,21 +7,33 @@ import requests
 def parse_panel_url(panel_url):
     """Parse Grafana panel URL to extract host, UID, panel ID, and variables"""
     parsed = urlparse(panel_url)
-    path_parts = parsed.path.strip("/").split("/")
-    uid = path_parts[1] if len(path_parts) >= 2 else None
-    query_params = parse_qs(parsed.query)
-    panel_id_raw = query_params.get("viewPanel", [None])[0]
-    panel_id = panel_id_raw.split("-")[-1] if panel_id_raw else None
-    host = f"https://{parsed.netloc}"
 
-    # Extract variables from URL
-    variables = {}
-    for key, values in query_params.items():
-        if key.startswith("var-"):
-            var_name = key[4:]  # Remove 'var-' prefix
-            variables[var_name] = values  # Keep as list
+    # extract host & base path (everything before /d/ in the dashboard URL)
+    if "/d/" in parsed.path:
+        base_path, content_path = parsed.path.split("/d/", 1)
+        uid = content_path.split("/")[0]
+    else:
+        return None, None, None, {}
+
+    # built host from supplied scheme, hostname and base path 
+    host = f"{parsed.scheme}://{parsed.netloc}{base_path}".rstrip("/")
+
+    qs = parse_qs(parsed.query)
+
+    # extract Grafana panel ID 
+    panel_id = None
+    if raw_id := qs.get("viewPanel", [None])[0]:
+        panel_id = raw_id.split("-")[-1]
+
+    # extract extra variables 
+    variables = {
+        key.removeprefix("var-"): value
+        for key, value in qs.items()
+        if key.startswith("var-")
+    }
 
     return host, uid, panel_id, variables
+
 
 
 def get_dashboard_metadata(host, uid, token):
