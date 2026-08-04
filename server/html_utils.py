@@ -55,9 +55,9 @@ def generate_error_html(error_message, title="Error", full_html=False):
 def generate_base_html_template(title, chart_content):
     """Generate base HTML template with TRMNL structure"""
     return f"""
-      <script src="https://code.highcharts.com/highcharts.js"></script>
-      <script src="https://code.highcharts.com/highcharts-more.js"></script>
-      <script src="https://code.highcharts.com/modules/pattern-fill.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/highcharts@12/highcharts.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/highcharts@12/highcharts-more.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/highcharts@12/modules/pattern-fill.js"></script>
 
         <div class="layout">
           <div id="chart" class="w--full h--64"></div>

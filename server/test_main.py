@@ -101,7 +101,7 @@ class TestRenderEndpoint(unittest.TestCase):
         # Check for timeseries-specific elements
         html_content = response_data["html"]
         self.assertIn("chart", html_content)
-        self.assertIn("LineChart", html_content or "line" in html_content.lower())
+        self.assertIn('type: "spline"', html_content)
 
     @patch("main._get_panel_data")
     def test_render_bar_gauge_panel(self, mock_get_panel_data):
@@ -124,7 +124,7 @@ class TestRenderEndpoint(unittest.TestCase):
 
         # Check for bar chart elements
         html_content = response_data["html"]
-        self.assertIn("BarChart", html_content)
+        self.assertIn('type: "column"', html_content)
 
     @patch("main._get_panel_data")
     def test_render_piechart_panel(self, mock_get_panel_data):
@@ -147,7 +147,7 @@ class TestRenderEndpoint(unittest.TestCase):
 
         # Check for pie chart elements
         html_content = response_data["html"]
-        self.assertIn("PieChart", html_content)
+        self.assertIn('type: "pie"', html_content)
 
     @patch("main._get_panel_data")
     def test_render_table_panel(self, mock_get_panel_data):
@@ -170,7 +170,7 @@ class TestRenderEndpoint(unittest.TestCase):
 
         # Check for table/column chart elements
         html_content = response_data["html"]
-        self.assertIn("ColumnChart", html_content)
+        self.assertIn('type: "column"', html_content)
 
     @patch("main._get_panel_data")
     def test_render_full_html(self, mock_get_panel_data):

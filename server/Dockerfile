@@ -16,5 +16,5 @@ COPY . ./
 # Make port 8080 available to the world outside this container
 EXPOSE 8080
 
-# Run app.py when the container launches
-CMD python app.py
+# Serve the Flask app with a production WSGI server
+CMD ["gunicorn", "-b", ":8080", "main:app"]
